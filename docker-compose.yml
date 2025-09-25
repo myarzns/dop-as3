@@ -1,0 +1,43 @@
+services:
+  dadtgroup05app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: "dadtgroup05"
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./laravel:/var/www/html
+      - ./nginx/default.conf:/etc/nginx/sites-available/default
+    ports:
+      - "8080:80"
+    networks:
+      - devops
+    depends_on:
+      - mysqldbcontainer
+
+  mysqldbcontainer:
+    image: mysql:8.0
+    container_name: mysqldbcontainer
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: myaputri1234
+      MYSQL_DATABASE: dop-as3
+      MYSQL_USER: myput 
+      MYSQL_PASSWORD: myput1234A
+    volumes:
+      - mysqldbdatavolume:/var/lib/mysql
+    networks:
+      - devops
+    ports:
+      - "33060:3306"
+
+volumes:
+  mysqldbdatavolume:
+    name: mysqldbdatavolume
+
+networks:
+  devops:
+    name: devops
+
+
